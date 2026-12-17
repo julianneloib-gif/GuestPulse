@@ -5,6 +5,16 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pickle
 
+from pathlib import Path
+
+def load_guestpulse_data():
+    data_path = Path(__file__).parent / "guestpulse_data.pkl"
+
+    with open(data_path, "rb") as file:
+        data = pickle.load(file)
+
+    return data["dashboard_data"], data["refined_reviews"]
+
 # =====================================================
 # GUESTPULSE | HOTEL INTELLIGENCE PLATFORM
 # =====================================================
@@ -211,8 +221,6 @@ hr {
 # =====================================================
 
 @st.cache_data
-from pathlib import Path
-
 def load_guestpulse_data():
     data_path = Path(__file__).parent / "guestpulse_data.pkl"
 
